@@ -55,7 +55,7 @@ export async function createOrder(externalId: string, recipient: Recipient, item
       files: [{type: 'front', url: `${siteUrl()}/print/${i.productId}.png`}],
     }))),
     retail_costs: {shipping: (shippingCents / 100).toFixed(2)},
-    packing_slip: {message: 'Feelings sold separately. Thanks for supporting the operation. — TS-HURT', store_name: 'TS-HURT'},
+    packing_slip: {message: 'Feelings sold separately. Thanks for supporting the operation. — MYTSHURT', store_name: 'MYTSHURT'},
   };
   const res = await fetch(`${API}/orders?confirm=${confirm}`, {method: 'POST', headers: headers(), body: JSON.stringify(body)});
   const json = await res.json().catch(() => ({}));

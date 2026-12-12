@@ -30,4 +30,4 @@ export const categories = ['ALL INVENTORY', ...Array.from(new Set(products.map(p
 export const getProduct = (id: string) => products.find(p => p.id === id);
 export const isSize = (s: string): s is Size => (SIZES as readonly string[]).includes(s);
 export const unitPrice = (p: Product, size: Size) => p.price + SIZE_UPCHARGE[size];
-export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || 'https://ts-hurt.com').replace(/\/$/, '');
+export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || 'https://mytshurt.com').replace(/\/$/, '');

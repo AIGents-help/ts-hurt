@@ -12,7 +12,7 @@ export async function generateMetadata({params}: {params: Promise<{id: string}>}
   if (!p) return {};
   const title = `${p.name} T-Shirt`;
   return {
-    title, description: `${p.description} Funny, offensive ${p.category.toLowerCase()} tee by TS-HURT. Printed on demand, ships in 2–5 days.`,
+    title, description: `${p.description} Funny, offensive ${p.category.toLowerCase()} tee by MYTSHURT. Printed on demand, ships in 2–5 days.`,
     keywords: p.keywords, alternates: {canonical: `/shirts/${p.id}`},
     openGraph: {title, images: [`/designs/${p.id}.png`]},
   };
@@ -23,7 +23,7 @@ export default async function ShirtPage({params}: {params: Promise<{id: string}>
   if (!p) notFound();
   const related = products.filter(x => x.id !== p.id).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0, 3);
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'Product', name: `${p.name} T-Shirt`, description: p.description, brand: {'@type': 'Brand', name: 'TS-HURT'},
+    '@context': 'https://schema.org', '@type': 'Product', name: `${p.name} T-Shirt`, description: p.description, brand: {'@type': 'Brand', name: 'MYTSHURT'},
     image: `${siteUrl()}/designs/${p.id}.png`, sku: `TSH-${p.id}`,
     offers: {'@type': 'Offer', price: p.price.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${siteUrl()}/shirts/${p.id}`},
   };

@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   } catch (err) {
     // Non-2xx makes Stripe retry with backoff for ~3 days; Printful external_id keeps retries idempotent.
     console.error('webhook handler failed', event.type, err);
-    await alertOwner(`⚠️ TS-HURT fulfillment error`, `<p>Event <b>${event.type}</b> (${event.id}) failed:</p><pre style="white-space:pre-wrap">${String(err).slice(0, 1500)}</pre><p>Stripe will retry automatically. If it keeps failing, check the Printful dashboard.</p>`);
+    await alertOwner(`⚠️ MYTSHURT fulfillment error`, `<p>Event <b>${event.type}</b> (${event.id}) failed:</p><pre style="white-space:pre-wrap">${String(err).slice(0, 1500)}</pre><p>Stripe will retry automatically. If it keeps failing, check the Printful dashboard.</p>`);
     return NextResponse.json({error: 'handler_failed'}, {status: 500});
   }
   return NextResponse.json({received: true});
@@ -67,9 +67,9 @@ async function fulfill(s: Stripe.Checkout.Session) {
   const total = ((s.amount_total ?? 0) / 100).toFixed(2);
   const list = items.map(i => `${i.quantity}× ${i.name} (${i.size})`).join('<br/>');
   if (order.status !== 'duplicate') {
-    await alertOwner(`💰 TS-HURT sale: $${total}`, `<p><b>$${total}</b> from ${s.customer_details?.email ?? 'a customer'}</p><p>${list}</p><p>Printful order <b>#${order.id}</b> — ${order.confirmed ? 'sent to production automatically' : '<b>DRAFT: confirm it in Printful</b> (auto-confirm is off)'}.</p>`);
+    await alertOwner(`💰 MYTSHURT sale: $${total}`, `<p><b>$${total}</b> from ${s.customer_details?.email ?? 'a customer'}</p><p>${list}</p><p>Printful order <b>#${order.id}</b> — ${order.confirmed ? 'sent to production automatically' : '<b>DRAFT: confirm it in Printful</b> (auto-confirm is off)'}.</p>`);
     if (s.customer_details?.email) {
-      await sendEmail(s.customer_details.email, 'Your TS-HURT order is in the press', shell(`<h1 style="font-size:30px;margin:0 0 12px">EVIDENCE RECEIVED.</h1><p>Your order is being printed. Tracking hits your inbox when it ships, usually within 2–5 business days.</p><p style="color:#a6a197">${list}</p><p>Total: <b>$${total}</b></p>${button(siteUrl(), 'BACK TO THE INVENTORY ↗')}`));
+      await sendEmail(s.customer_details.email, 'Your MYTSHURT order is in the press', shell(`<h1 style="font-size:30px;margin:0 0 12px">EVIDENCE RECEIVED.</h1><p>Your order is being printed. Tracking hits your inbox when it ships, usually within 2–5 business days.</p><p style="color:#a6a197">${list}</p><p>Total: <b>$${total}</b></p>${button(siteUrl(), 'BACK TO THE INVENTORY ↗')}`));
     }
   }
 }

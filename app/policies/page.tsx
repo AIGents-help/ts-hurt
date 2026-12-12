@@ -3,7 +3,7 @@ import type {Metadata} from 'next';
 export const metadata: Metadata = {title: 'Shipping, Returns & Privacy'};
 
 export default function Policies() {
-  const support = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@ts-hurt.com';
+  const support = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@mytshurt.com';
   return (
     <main className="policies">
       <p className="eyebrow">DEPARTMENT 99 / THE FINE PRINT</p>
