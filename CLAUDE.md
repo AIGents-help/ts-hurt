@@ -1,9 +1,9 @@
-# TS-HURT — AIGents Protocol
+# MYTSHURT — AIGents Protocol
 
 Print-on-demand apparel brand of AIGents LLC (owner: Tony Kates). Edgy, crude, darkly funny tees. Goal: fully autonomous revenue with one human gate (weekly design approval).
 
 ## How money flows (don't break this)
-Cart → `POST /api/checkout` (prices rebuilt server-side from `data/products.json`) → Stripe Checkout → `POST /api/stripe/webhook` (signature-verified) → `lib/printful.ts createOrder` (external_id = payment_intent, idempotent) → Printful prints & ships using `https://ts-hurt.com/print/<id>.png`. Owner gets a sale email; buyer gets confirmation; expired checkouts with promo consent get a recovery email.
+Cart → `POST /api/checkout` (prices rebuilt server-side from `data/products.json`) → Stripe Checkout → `POST /api/stripe/webhook` (signature-verified) → `lib/printful.ts createOrder` (external_id = payment_intent, idempotent) → Printful prints & ships using `https://mytshurt.com/print/<id>.png`. Owner gets a sale email; buyer gets confirmation; expired checkouts with promo consent get a recovery email.
 
 ## Autonomy map
 | Loop | Where | Human? |
@@ -22,4 +22,4 @@ Cart → `POST /api/checkout` (prices rebuilt server-side from `data/products.js
 - Every product must pass `node scripts/check-catalog.mjs`. CI runs it plus typecheck and build on every PR.
 - Never commit secrets. All keys live in Vercel env (see `.env.example`).
 - Never change prices, checkout, webhook, or fulfillment code in the same PR as designs.
-- Ship via PR to `main`; Vercel auto-deploys `main` to ts-hurt.com.
+- Ship via PR to `main`; Vercel auto-deploys `main` to mytshurt.com.

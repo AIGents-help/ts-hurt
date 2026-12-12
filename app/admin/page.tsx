@@ -32,7 +32,7 @@ export default async function Admin({searchParams}: {searchParams: Promise<{days
   return (
     <main className="admin">
       <p className="eyebrow">AIGENTS // COMMAND CENTER</p>
-      <h1>TS-HURT <span>OPERATIONS</span></h1>
+      <h1>MYTSHURT <span>OPERATIONS</span></h1>
       <p className={live ? 'status ok' : 'status warn'}>{live ? '● STORE IS LIVE AND AUTO-FULFILLING' : '● NOT TAKING ORDERS YET: finish the red items below'}</p>
       <nav className="adminTabs">{[7, 30, 90, 365].map(d => <Link key={d} className={d === days ? 'active' : ''} href={`/admin?days=${d}`}>{d}D</Link>)}</nav>
 

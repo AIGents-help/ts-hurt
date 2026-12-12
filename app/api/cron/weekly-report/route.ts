@@ -30,6 +30,6 @@ export async function GET(req: Request) {
 <p><b>Verdict:</b> ${verdict}</p>
 ${m.unsoldDesigns.length ? `<p style="color:#a6a197">Designs with zero sales in 7d: ${m.unsoldDesigns.join(', ')}</p>` : ''}`;
   }
-  await sendEmail(to, `TS-HURT weekly: ${m.configured ? usd(m.gross) : 'not live'}`, shell(body + button(`${siteUrl()}/admin`, 'OPEN COMMAND CENTER ↗')));
+  await sendEmail(to, `MYTSHURT weekly: ${m.configured ? usd(m.gross) : 'not live'}`, shell(body + button(`${siteUrl()}/admin`, 'OPEN COMMAND CENTER ↗')));
   return NextResponse.json({sent: true});
 }

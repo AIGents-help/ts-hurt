@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   const html = shell(`<h1 style="font-size:30px;margin:0">NEW EVIDENCE JUST DROPPED.</h1><p>${fresh.length} new shirt${fresh.length > 1 ? 's' : ''} this week. HR has not approved any of them.</p>${cards}<p style="font-size:11px;color:#81786f"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#81786f">Unsubscribe</a>. We'll survive.</p>`);
   const headers = {Authorization: `Bearer ${key}`, 'Content-Type': 'application/json'};
   const created = await fetch('https://api.resend.com/broadcasts', {method: 'POST', headers, body: JSON.stringify({
-    audience_id: audience, from: process.env.EMAIL_FROM || 'TS-HURT <drops@ts-hurt.com>',
+    audience_id: audience, from: process.env.EMAIL_FROM || 'MYTSHURT <drops@mytshurt.com>',
     subject: `New drop: ${fresh[0].name}${fresh.length > 1 ? ` + ${fresh.length - 1} more` : ''}`, html, name: `Drop ${new Date().toISOString().slice(0, 10)}`,
   })}).then(r => r.json());
   if (!created?.id) return NextResponse.json({error: 'broadcast_create_failed', detail: created}, {status: 502});

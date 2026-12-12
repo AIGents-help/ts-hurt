@@ -1,4 +1,4 @@
-# TS-HURT Design Factory
+# MYTSHURT Design Factory
 
 The weekly drop is how the catalog grows without Tony doing the work. A scheduled AI run follows this file, opens **one pull request** labeled `design-drop`, and stops. Tony merges (publish) or closes (reject). Merging deploys automatically, and the Thursday cron emails the list about it.
 
